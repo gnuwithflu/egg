@@ -310,7 +310,7 @@ def time_cash_active(state, cash, printout=True): # leaves state unchanged!
             cash_hab = (f.earnings(pop + growth*t_hab/2) * f.effective_rcb + (f.gifts_and_drones(pop) + f.gifts_and_drones(f.hab_size-1))/2)  * t_hab
             cash_ship = cash_hab + 1
 
-        # farm grows unrestricted (this works)
+        # farm grows unrestricted
         if cash_hab>=cash_to_go and cash_ship>=cash_to_go:
             t = quad_formula(
                 a=f.earnings(1)*f.effective_rcb*growth + (f.gifts_and_drones(f.hab_size-1) - f.gifts_and_drones(0))/f.hab_size*growth,

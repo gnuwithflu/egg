@@ -27,6 +27,7 @@ egg_specs = { # coefficient, value
 
     "carbon": [27,500],
     "chocolate": [27,5],
+    "copper": [27,10],
     "easter": [27,0.05],
     "firework": [27,4.99],
     "flame": [27,50],
@@ -46,6 +47,7 @@ max_er = [15,20,20,20,20,10,10,10,20,100,20,12,20,140,20,20,30,10,20,5,60,10]
 coll_specs = {
     "carbon": [1,1.01,1.02,1.03,1.05],
     "chocolate": [1,1.25,1.5,2,3],
+    "copper": [1,0.95,0.9,0.85,0.8],
     "easter": [1,1.01,1.02,1.03,1.05],
     "firework": [1,1.01,1.02,1.03,1.05],
     "flame": [1,0.99,0.95,0.88,0.75],
@@ -62,17 +64,18 @@ coll_specs = {
 coll_index = {
     "carbon": 0,
     "chocolate": 1,
-    "easter": 2,
-    "firework": 3,
-    "flame": 4,
-    "gatoregg": 5,
-    "ice": 6,
-    "lithium": 7,
-    "pegg": 8,
-    "pumpkin": 9,
-    "silicon": 10,
-    "waterballoon": 11,
-    "wood": 12
+    "copper": 2,
+    "easter": 3,
+    "firework": 4,
+    "flame": 5,
+    "gatoregg": 6,
+    "ice": 7,
+    "lithium": 8,
+    "pegg": 9,
+    "pumpkin": 10,
+    "silicon": 11,
+    "waterballoon": 12,
+    "wood": 13
     }
 
 vehicle_capacities = [0,5000,15_000,50_000,100_000,250_000,500_000,1e6,5e6,15e6,30e6,50e6,50e6,100e6,150e6,200e6,250e6,300e6,350e6,400e6,450e6,500e6]

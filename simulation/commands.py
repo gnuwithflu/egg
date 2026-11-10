@@ -56,12 +56,12 @@ def te_growth(state):
     
 def research_available(state, cr_index):
     # is it allowed to upgrade a certain common research?
-    if state.farm.cr[cr_index] == max_cr[cr_index]:
-        return False
+    if state.farm.cr[cr_index] >= max_cr[cr_index]:
+        return 0
     research_count = sum(state.farm.cr)
     if cr_bounds[cr_names[cr_index][0]-1] > research_count:
-        return False
-    return True
+        return research_count - cr_bounds[cr_names[cr_index][0]-1]
+    return 1
 
 def print_event(state, compact=True):
     # print out the events active right now
@@ -79,6 +79,7 @@ def print_event(state, compact=True):
             s = s.removesuffix(", ")
             return s
     return f"{state.farm.event_effects[l[0]]}x{l[0]}"
+
 
 def cr_priority(state, cr_index, time=0):
     # weights the cr by how much it is worth buying
@@ -99,6 +100,49 @@ def cr_priority(state, cr_index, time=0):
     f.cr[cr_index] -= 1
     return effect
 
+"""
+def cr_priority2(state, cr_index, balance=0.5):
+    # balance between 0 (optimize earnings) and 1 (optimize laying)
+    if (balance<0 or balance>1): raise Exception("Balance must be in range 0 to 1")
+
+    f = state.farm
+    earnings0 = f.earnings(1)
+    shipping0 = f.max_shipping
+    hab0 = f.hab_size
+    veh0 = f.max_vehicle_number
+
+    f.cr[cr_index] += 1
+    effect = (1-balance)*f.earnings(1)/earnings0 + balance*(f.hab_size/hab0 + f.max_shipping/shipping0 + f.max_vehicle_number/veh0)
+    
+    f.cr[cr_index] -= 1
+    return effect
+
+def find_cheapest_cr(state):
+    min_price = np.inf
+    min_index = -1
+    for i in range(len(state.farm.cr)):
+        if research_available(state=state, cr_index=i)==1:
+            upgrade_cost = cr_prices[i][int(state.farm.cr[i])]
+            if upgrade_cost < min_price:
+                min_price = upgrade_cost
+                min_index = i
+    return min_index
+
+def cheapest_cr_cost(state, n):
+    # returns the cost of the cheapest n researches
+    f = state.farm
+    cr0 = f.cr.copy()
+    sum = 0
+
+    for k in range (n):
+        min_index = find_cheapest_cr(state)
+        sum += cr_prices[min_index][int(cr0[min_index])]
+        f.cr[min_index] += 1
+
+    f.cr = cr0.copy()
+    return sum
+"""
+
 
 def set_egg():
     os.system('clear')
@@ -106,11 +150,16 @@ def set_egg():
     print("| GnuWithFlu's Path of Virtue simulator |")
     print("-----------------------------------------")
     print()
-    print("\033[34mWhich egg do you start on?\033[0m curiosity, kindness, resilience, humility or integrity?")
+    print("\033[34mWhich egg do you start on?\033[0m curiosity (c), kindness (k), resilience (r), humility (h) or integrity (i)?")
 
     while True:
         s = input()
         if s in {"curiosity", "kindness", "resilience", "humility", "integrity"}: return s
+        if s=="c": return "curiosity"
+        if s=="k": return "kindness"
+        if s=="r": return "resilience"
+        if s=="h": return "humility"
+        if s=="i": return "integrity"
         sys.stdout.write("\033[1A\r\033[K")
 
 def set_te():
@@ -313,7 +362,7 @@ def hab_status(state, s=""):
             same_habs = 0
             for j in range(4):
                 if state.farm.habs[j] == state.farm.habs[i]+1: same_habs+=1
-            print(f"Upgrade cost {i}: \033[32m{format(hab_prices[state.farm.habs[i]][same_habs] * (1-0.05*state.farm.er[5]) * state.farm.coll_effect("flame") * state.farm.event("hab"))}\033[0m")
+            print(f"Upgrade cost {i}: \033[32m{format(hab_prices[state.farm.habs[i]][same_habs] * (1-0.05*state.farm.er[5]) * state.farm.coll_effect("flame") * state.farm.coll_effect("copper") * state.farm.event("hab"))}\033[0m")
     print()
 
 def vehicle_status(state, s=""):
@@ -342,7 +391,7 @@ def vehicle_status(state, s=""):
 def cr_status(state, s=""):
     print(f"\033[34m----- Research -----\033[0m")
     for i in range(len(state.farm.cr)):
-        if research_available(state=state, cr_index=i):
+        if research_available(state=state, cr_index=i)==1:
             print(f"{i} \033[31m{cr_names[i][1]}\033[0m ({cr_names[i][2]}) Level \033[32m{int(state.farm.cr[i])}/{max_cr[i]}\033[0m costs \033[32m{format(cr_prices[i][int(state.farm.cr[i])] * state.farm.artf.cr_cost * (1-0.05*state.farm.er[7]) * state.farm.coll_effect("waterballoon") * state.farm.coll_effect("ice") * state.farm.event("cr"))}\033[0m" )
     research_count = sum(state.farm.cr)
     for i in range(len(cr_bounds)-1):
@@ -503,7 +552,7 @@ def buy_hab(state, hab, printout=True):
     same_habs = 0
     for j in range(4):
         if f.habs[j] == f.habs[hab]+1: same_habs+=1
-    upgrade_cost = hab_prices[f.habs[hab]][same_habs] * (1-0.05*f.er[5]) * f.coll_effect("flame") * f.event("hab")
+    upgrade_cost = hab_prices[f.habs[hab]][same_habs] * (1-0.05*f.er[5]) * f.coll_effect("flame") * state.farm.coll_effect("copper") * f.event("hab")
  
     if f.cash<upgrade_cost:
         if printout:
@@ -533,7 +582,7 @@ def buy_hab_all(state, printout=True):
             same_habs = 0
             for j in range(4):
                 if f.habs[j] == f.habs[i]+1: same_habs+=1
-            upgrade_cost = hab_prices[f.habs[i]][same_habs] * (1-0.05*f.er[5]) * f.coll_effect("flame") * f.event("hab")
+            upgrade_cost = hab_prices[f.habs[i]][same_habs] * (1-0.05*f.er[5]) * f.coll_effect("flame") * state.farm.coll_effect("copper") * f.event("hab")
             if upgrade_cost < min_price:
                 min_price = upgrade_cost
                 min_index = i
@@ -619,7 +668,7 @@ def buy_cr(state, cr_index, printout=True):
     if f.egg != "curiosity":
         print(f"You cant buy research from {f.egg} egg farm!")
         return False
-    if not research_available(state=state, cr_index=cr_index):
+    if research_available(state=state, cr_index=cr_index)<1:
         print(f"Research not available")
         return False
     upgrade_cost = cr_prices[cr_index][int(f.cr[cr_index])] * f.artf.cr_cost * (1-0.05*f.er[7]) * f.coll_effect("waterballoon") * f.coll_effect("ice") * f.event("cr")
@@ -642,14 +691,8 @@ def buy_cr_all(state, printout=True):
     counter=0
     while True:
         counter+=1
-        min_price = 1e55
-        min_index = -1
-        for i in range(len(f.cr)):
-            if research_available(state=state, cr_index=i):
-                upgrade_cost = cr_prices[i][int(f.cr[i])] * f.artf.cr_cost * (1-0.05*f.er[7]) * f.coll_effect("waterballoon") * f.coll_effect("ice") * f.event("cr")
-                if upgrade_cost < min_price:
-                    min_price = upgrade_cost
-                    min_index = i
+        min_index = find_cheapest_cr(state)
+        min_price = cr_prices[min_index][int(f.cr[min_index])] * f.artf.cr_cost * (1-0.05*f.er[7]) * f.coll_effect("waterballoon") * f.coll_effect("ice") * f.event("cr")
 
         if min_index==-1 or f.cash<min_price: 
             if(counter==1):

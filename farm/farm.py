@@ -14,7 +14,7 @@ class Farm:
         self.se = se
         self.pe = pe
         self.te = te
-        self.colleggtibles = colleggtibles if colleggtibles is not None else np.ones(13)*4
+        self.colleggtibles = colleggtibles if colleggtibles is not None else np.ones(len(coll_specs))*4
         self.pop = pop if pop is not None else 0
         self.artf = artifact_set if artifact_set is not None else Artifact_set()
         self.video_doubler = video_doubler
@@ -82,11 +82,11 @@ class Farm:
         # shipping rate is vehicle capacity times a factor from epic research, two colleggtibles and some common research
         total_capacity = 0
         for i in range(len(self.vehicles)):
-            if(self.vehicles[i]>7):
+            if(self.vehicles[i]>9):
                 if(self.vehicles[i]>11):
                     total_capacity += vehicle_capacities[int(self.vehicles[i])]* (1+0.05*self.cr[36]) * (1+0.05*self.cr[54]) 
                 else:
-                    total_capacity += vehicle_capacities[int(self.vehicles[i])]* (1+0.1*self.cr[36])
+                    total_capacity += vehicle_capacities[int(self.vehicles[i])]* (1+0.05*self.cr[36])
             else: 
                 total_capacity += vehicle_capacities[int(self.vehicles[i])]
         return total_capacity/60 * self.artf.shipping * (1+0.05*self.er[16]) * self.coll_effect("carbon") * self.coll_effect("pumpkin") * (1+0.05*self.cr[10]) * (1+0.1*self.cr[20]) * (1+0.05*self.cr[26]) * (1+0.05*self.cr[29]) * (1+0.05*self.cr[32]) * (1+0.05*self.cr[44]) * (1+0.05*self.cr[51]) 
@@ -153,11 +153,11 @@ class Farm:
             # shipping rate is vehicle capacity times a factor from epic research, two colleggtibles and some common research
             total_capacity = 0
             for i in range(len(self.vehicles)):
-                if(self.vehicles[i]>7):
+                if(self.vehicles[i]>9):
                     if(self.vehicles[i]>11):
                         total_capacity += vehicle_capacities[int(self.vehicles[i])]* (1+0.05*self.cr[36]) * (1+0.05*self.cr[54]) 
                     else:
-                        total_capacity += vehicle_capacities[int(self.vehicles[i])]* (1+0.1*self.cr[36])
+                        total_capacity += vehicle_capacities[int(self.vehicles[i])]* (1+0.05*self.cr[36])
                 else: 
                     total_capacity += vehicle_capacities[int(self.vehicles[i])]
             return total_capacity/60 * (1+0.05*self.er[16]) * (1+0.05*self.cr[10]) * (1+0.1*self.cr[20]) * (1+0.05*self.cr[26]) * (1+0.05*self.cr[29]) * (1+0.05*self.cr[32]) * (1+0.05*self.cr[44]) * (1+0.05*self.cr[51]) 

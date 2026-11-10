@@ -193,7 +193,7 @@ def find_cheapest(state):
             same_habs = 0
             for j in range(4):
                 if f.habs[j] == f.habs[i]+1: same_habs+=1
-            upgrade_cost = hab_prices[f.habs[i]][same_habs] * (1-0.05*f.er[5]) * f.coll_effect("flame") * f.event("hab")
+            upgrade_cost = hab_prices[f.habs[i]][same_habs] * (1-0.05*f.er[5]) * f.coll_effect("flame") * state.farm.coll_effect("copper") * f.event("hab")
             if upgrade_cost < min_price:
                 min_price = upgrade_cost
                 min_index = i
@@ -211,11 +211,28 @@ def find_cheapest(state):
                     min_index = i
     
     elif f.egg == "curiosity":
+        """
+        max_prio = 0
+        max_index = -1
+        for i in range(len(f.cr)):
+            rsa = research_available(state=state, cr_index=i)
+            if rsa:
+                prio = cr_priority(state,i,0.5)*cr_prices[i][int(f.cr[i])]
+                if prio > max_prio:
+                    max_prio = prio
+                    max_index = i
+            elif rsa<0:
+                cost = cheapest_cr_cost(state, -rsa) + cr_prices[i][int(f.cr[i])]
+                prio = cr_priority(state,i,0.5)*cost
+                if prio > max_prio:
+                    max_prio = prio
+                    max_index = cheapest_cr_cost(state,1)
+        """
         min_price_eff = np.inf
         cheapest_price = np.inf
         cheapest_index = None
         for i in range(len(f.cr)):
-            if research_available(state=state, cr_index=i):
+            if research_available(state=state, cr_index=i)==1:
                 upgrade_cost = cr_prices[i][int(f.cr[i])] * f.artf.cr_cost * (1-0.05*f.er[7]) * f.coll_effect("waterballoon") * f.coll_effect("ice") * f.event("cr")
                 if upgrade_cost < cheapest_price:
                     cheapest_price = upgrade_cost
