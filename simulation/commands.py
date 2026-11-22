@@ -100,48 +100,6 @@ def cr_priority(state, cr_index, time=0):
     f.cr[cr_index] -= 1
     return effect
 
-"""
-def cr_priority2(state, cr_index, balance=0.5):
-    # balance between 0 (optimize earnings) and 1 (optimize laying)
-    if (balance<0 or balance>1): raise Exception("Balance must be in range 0 to 1")
-
-    f = state.farm
-    earnings0 = f.earnings(1)
-    shipping0 = f.max_shipping
-    hab0 = f.hab_size
-    veh0 = f.max_vehicle_number
-
-    f.cr[cr_index] += 1
-    effect = (1-balance)*f.earnings(1)/earnings0 + balance*(f.hab_size/hab0 + f.max_shipping/shipping0 + f.max_vehicle_number/veh0)
-    
-    f.cr[cr_index] -= 1
-    return effect
-
-def find_cheapest_cr(state):
-    min_price = np.inf
-    min_index = -1
-    for i in range(len(state.farm.cr)):
-        if research_available(state=state, cr_index=i)==1:
-            upgrade_cost = cr_prices[i][int(state.farm.cr[i])]
-            if upgrade_cost < min_price:
-                min_price = upgrade_cost
-                min_index = i
-    return min_index
-
-def cheapest_cr_cost(state, n):
-    # returns the cost of the cheapest n researches
-    f = state.farm
-    cr0 = f.cr.copy()
-    sum = 0
-
-    for k in range (n):
-        min_index = find_cheapest_cr(state)
-        sum += cr_prices[min_index][int(cr0[min_index])]
-        f.cr[min_index] += 1
-
-    f.cr = cr0.copy()
-    return sum
-"""
 
 
 def set_egg():
@@ -331,7 +289,7 @@ def prestige(state, s):
             silos=1, 
             habs=[1,0,0,0],
             artifact_set=state.farm.artf,
-            video_doubler=state.farm.video_doubler)
+            doubler_fraction=state.farm.doubler_fraction)
         
     state.farm = f2
     index(state)

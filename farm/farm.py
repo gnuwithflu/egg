@@ -4,7 +4,9 @@ from farm.artifact import *
 from farm.prices import *
 
 class Farm:
-    def __init__(self, egg, cr=None, er=None, silos=None, habs=None, vehicles=None, se=0, pe=0, te=0, colleggtibles=None, pop=None, artifact_set=None, video_doubler=False, cash=0):
+    def __init__(self, egg, cr=None, er=None, silos=None, habs=None, vehicles=None,
+            se=0, pe=0, te=0, colleggtibles=None, pop=None, artifact_set=None, video_doubler=False, cash=0,
+            active_fraction=1, silo_fraction=1, doubler_fraction=1):
         self.egg = egg
         self.cr = cr if cr is not None else np.zeros(56)
         self.er = er if er is not None else list(max_er)
@@ -19,6 +21,9 @@ class Farm:
         self.artf = artifact_set if artifact_set is not None else Artifact_set()
         self.video_doubler = video_doubler
         self.cash = cash
+        self.active_fraction = active_fraction
+        self.silo_fraction = silo_fraction
+        self.doubler_fraction = doubler_fraction
         self.event_effects = {
             "cash": 1,
             "drone": 1,
@@ -70,6 +75,11 @@ class Farm:
         return 2/60*self.artf.laying * (1+0.05*self.er[15]) * self.coll_effect("silicon") * self.coll_effect("gatoregg")* (1+0.1*self.cr[0]) * (1+0.05*self.cr[16]) * (1+0.15*self.cr[23]) * (1+0.10*self.cr[35]) * (1+0.02*self.cr[47]) * (1+0.1*self.cr[55])
     
     @property
+    def laying_chick_effective(self):
+        return laying_chick * silo_fraction
+
+
+    @property
     def max_vehicle_number(self):
         return int(4+self.cr[11]+self.cr[21]+self.cr[24]+self.cr[28]+self.cr[40])
 
@@ -103,6 +113,11 @@ class Farm:
     @property
     def ihr_away(self):
         return self.ihr * (1+0.1*self.er[12])
+
+    @property
+    def ihr_effective(self):
+        return (self.ihr() * self.active_fraction + self.ihr_away() * (1-self.active_fraction)) * self.silo_fraction
+
 
     @property
     def eb(self): #in percent change!
@@ -198,13 +213,13 @@ class Farm:
         if p is None: p = self.pop
         p = int(p)
         if(self.laying_chick*p < self.max_shipping):
-            return self.event("cash") * ((1+int(self.video_doubler)) * self.laying_chick*p*self.egg_value*self.coll_effect("firework")*(1+self.eb/100))
+            return self.event("cash") * ((1+self.doubler_fraction) * self.laying_chick*p*self.egg_value*self.coll_effect("firework")*(1+self.eb/100))
         else:
-            return self.event("cash") * (1+int(self.video_doubler)) * self.max_shipping*self.egg_value*self.coll_effect("firework")*(1+self.eb/100)
+            return self.event("cash") * (1+self.doubler_fraction) * self.max_shipping*self.egg_value*self.coll_effect("firework")*(1+self.eb/100)
 
     def earnings_away(self, p=None):
         if p is None: p = self.pop
-        return self.earnings(p) * self.artf.away_earnings * self.coll_effect("chocolate") * self.coll_effect("wood")
+        return self.earnings(p) * self.artf.away_earnings * self.coll_effect("chocolate") * self.coll_effect("wood") * self.silo_fraction
     
     def earnings_active(self, p=None): # RCB, drones, boxes
         if p is None: p = self.pop
@@ -213,6 +228,10 @@ class Farm:
         if p < self.hab_size:
             earnings *= self.effective_rcb
         return earnings + self.gifts_and_drones(p)
+
+    def earnings_effective(self, p=None): # mixing active and away earning via active_fraction
+        if p is None: p = self.pop
+        return (self.earnings_active(p) * self.active_fraction + self.earnings_away(p) * (1-self.active_fraction)) * self.silo_fraction
 
     def gifts_and_drones(self, pop):
         # gift boxes and video gifts

@@ -11,8 +11,8 @@ from methods import format
 from farm.artifact import *
 from simulation.simulator import simulation
 from farm.prices import *
-# from analyzer.analyzer import *
-
+from simulation.more_commands import *
+from simulation.more_simulator import simulator2
 
 
 
@@ -29,7 +29,36 @@ def main():
         )      
 
         #simulation(egg="curiosity", te=49, shifts=8, eggs_layed=[180e12,60.6e12,502.5e12,1.510e15,7.010e12], artifact_set=set1)
-        simulation()
+        #simulation()
+        eggs = [
+            "curiosity",
+            "integrity",
+            "kindness",
+            "resilience",
+            "curiosity",
+            "integrity",
+            "kindness",
+            "humility",
+            "curiosity",
+            "integrity",
+            "kindness",
+            "resilience"
+        ]
+        time = [
+            "1d",
+            "1d",
+            "1d",
+            "1d",
+            "3d",
+            "2d",
+            "2d",
+            "7d",
+            "7d",
+            "7d",
+            "7d",
+            "7d"
+        ]
+        simulator2(eggs, time)
     
 
 if __name__ == "__main__":

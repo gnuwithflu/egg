@@ -64,7 +64,7 @@ def simulation(egg=None, te=None, eggs_layed=None, shifts=0, artifact_set=None):
                 silos=1, 
                 habs=[1,0,0,0],
                 artifact_set=artifact_set,
-                video_doubler=True)
+                doubler_fraction=1)
     state = State(f, time_elapsed=0, eggs_layed=eggs_layed, shifts=shifts)
 
 

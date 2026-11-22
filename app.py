@@ -15,7 +15,7 @@ import math
 # ── Project imports ───────────────────────────────────────────────────────────
 from farm.farm import Farm, egg_specs, max_cr, max_er, hab_capacities, vehicle_capacities
 from farm.artifact import Artifact, Artifact_set, Stone, artifact_specs, stone_specs
-from farm.prices import cr_prices, hab_prices, vehicle_prices, silo_price, cr_names, cr_bounds
+from farm.prices import cr_prices, hab_prices, vehicle_prices, silo_price, cr_names, cr_bounds, coll_specs
 from farm.farm import max_er
 from methods import format as fmt, format_time, egg_read, read_time
 
