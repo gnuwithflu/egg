@@ -105,7 +105,7 @@ class Farm:
     @property
     def ihr(self): # in seconds
         # ihr is calculated from cr, er and the easter colleggtible, as well as TE
-        total_ihr = (1+0.05*self.er[4]) * self.coll_effect("easter") *(2*self.cr[5] + 5*self.cr[9] + 10*self.cr[22] + 25*self.cr[31] + 5*self.cr[34] + 50*self.cr[41])
+        total_ihr = (1+0.05*self.er[4]) * self.coll_effect("easter")*self.coll_effect("burrito")*(2*self.cr[5] + 5*self.cr[9] + 10*self.cr[22] + 25*self.cr[31] + 5*self.cr[34] + 50*self.cr[41])
         if self.on_virtue(): total_ihr = total_ihr * (1.1**self.te)
         else: total_ihr = total_ihr * (1.01**self.te)
         return total_ihr / 60 * 4 * self.artf.ihr # assuming max internal hatchery sharing or 4 habs!!

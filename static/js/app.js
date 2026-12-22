@@ -157,7 +157,7 @@ const ER_NAMES = [
   ['Transportation Lobbyists',30],['Internal Hatchery Sharing',10],['Hold To Research',20],
   ['Prophecy Bonus',5],['FTL Drive Upgrades',60],['Zero-G Quantum Containment',10]
 ];
-const COLL_NAMES = ['Carbon','Chocolate', 'Copper', 'Easter','Firework','Flame','Gatoregg','Ice','Lithium','Pegg','Pumpkin','Silicon','Waterballoon','Wood'];
+const COLL_NAMES = ['Burrito','Carbon','Chocolate', 'Copper', 'Easter','Firework','Flame','Gatoregg','Ice','Lithium','Pegg','Pumpkin','Silicon','Waterballoon','Wood'];
 const RARITY_LETTER = {0:'C',1:'R',2:'E',3:'L'};
 const RARITY_NAME   = {0:'Common',1:'Rare',2:'Epic',3:'Legendary'};
 
@@ -1275,7 +1275,7 @@ async function doReset() {
 // ─── Snapshot Export / Import ──────────────────────────────
 
 const EGG_NAMES = ['curiosity','kindness','resilience','humility','integrity'];
-const COLL_KEYS = ['carbon','chocolate', 'copper', 'easter','firework','flame','gatoregg','ice','lithium','pegg','pumpkin','silicon','waterballoon','wood'];
+const COLL_KEYS = ['burrito','carbon','chocolate', 'copper', 'easter','firework','flame','gatoregg','ice','lithium','pegg','pumpkin','silicon','waterballoon','wood'];
 const ER_KEYS = [
   'hold_to_hatch','epic_hatchery','silo_capacity','accounting_tricks',
   'epic_int_hatcheries','cheaper_contractors','bust_unions','lab_upgrade',

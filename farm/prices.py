@@ -45,6 +45,7 @@ max_cr = [50,40,15,25,8,10,30,10,1,10,30,2,25,50,1,1,50,35,10,10,40,2,15,30,2,50
 max_er = [15,20,20,20,20,10,10,10,20,100,20,12,20,140,20,20,30,10,20,5,60,10]
 
 coll_specs = {
+    "burrito": [1,1.01,1.02,1.03,1.05],
     "carbon": [1,1.01,1.02,1.03,1.05],
     "chocolate": [1,1.25,1.5,2,3],
     "copper": [1,0.95,0.9,0.85,0.8],
@@ -62,20 +63,21 @@ coll_specs = {
     }
 
 coll_index = {
-    "carbon": 0,
-    "chocolate": 1,
-    "copper": 2,
-    "easter": 3,
-    "firework": 4,
-    "flame": 5,
-    "gatoregg": 6,
-    "ice": 7,
-    "lithium": 8,
-    "pegg": 9,
-    "pumpkin": 10,
-    "silicon": 11,
-    "waterballoon": 12,
-    "wood": 13
+    "firework": 0,
+    "waterballoon": 1,
+    "silicon": 2,
+    "chocolate": 3,
+    "pumpkin": 4,
+    "easter": 5,
+    "carbon": 6,
+    "lithium": 7,
+    "flame": 8,
+    "wood": 9,
+    "pegg": 10,
+    "ice": 11,
+    "gatoregg": 12,
+    "copper": 13,
+    "burrito": 14,
     }
 
 vehicle_capacities = [0,5000,15_000,50_000,100_000,250_000,500_000,1e6,5e6,15e6,30e6,50e6,50e6,100e6,150e6,200e6,250e6,300e6,350e6,400e6,450e6,500e6]
